@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "identity": "property@0.1.0",
+    "name": "property",
+    "version": "0.1.0"
+  },
+  "target": "x86_64-pc-windows-msvc",
+  "modules": [
+    {
+      "identity": "property@0.1.0/src/main.celest",
+      "path": "src/main.celest",
+      "exports": [
+        {
+          "kind": "function",
+          "name": "check",
+          "source": {"line": 11, "column": 8},
+          "parameters": ["seed", "cases", "predicate"]
+        },
+        {
+          "kind": "function",
+          "name": "next",
+          "source": {"line": 3, "column": 8},
+          "parameters": ["seed"]
+        },
+        {
+          "kind": "function",
+          "name": "replaySeed",
+          "source": {"line": 7, "column": 8},
+          "parameters": ["fallback"]
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "identity": "d0e74af1d0eceea53c4c75d347d46a465f9a07f5a602e224710bcf1e42c77758",
+      "name": "seed replay is deterministic",
+      "moduleIdentity": "property@0.1.0/src/main.celest",
+      "sourceIdentity": "property@0.1.0/src/main.celest",
+      "range": {"start": {"line": 26, "column": 6}, "end": {"line": 26, "column": 36}}
+    }
+  ],
+  "nativeModules": ["Test"],
+  "linkDirectives": []
+}

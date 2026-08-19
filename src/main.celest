@@ -1,0 +1,33 @@
+import "std:Test";
+
+export function next(seed) {
+    return seed * 1664525 + 1013904223;
+}
+
+export function replaySeed(fallback) {
+    return Test.seed(fallback);
+}
+
+export function check(seed, cases, predicate) {
+    byte[8] state = replaySeed(seed);
+    byte[8] index = 0;
+    while (index < cases) {
+        byte[16] generated = next(state);
+        state = *[8](&generated);
+        if (predicate(state, index) == 0) {
+            throw "property failed; replay with cpm test --seed using the reported seed";
+        }
+        byte[9] incremented = index + 1;
+        index = *[8](&incremented);
+    }
+    return state;
+}
+
+test "seed replay is deterministic" {
+    byte[8] seed = replaySeed(42);
+    byte[8] first = check(seed, 8, function(value, index) { return 1; });
+    byte[8] second = check(seed, 8, function(value, index) { return 1; });
+    if (first != second) {
+        throw "property replay differs";
+    }
+}
