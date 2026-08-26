@@ -1,7 +1,7 @@
 {
   "compiler": {
     "requirement": null,
-    "sha256": "b64b985348da7ad896aa372e01749b86d44c032f3aeda68ad93a795e0abd596c"
+    "sha256": "8c38097dbc5897c660ac02d61a259f1f513b2c5fd89b6bf534122de2529fa903"
   },
   "dependencies": [],
   "manifestHash": "006da3fdd6a691c3f1d67fa0553fd979b140fa01682628b51eb8dda74522f69d",
@@ -9,6 +9,6 @@
   "package": "property@0.1.0",
   "schemaVersion": 1,
   "scripts": [],
-  "target": "linux-x64",
+  "target": "windows-x64",
   "targetConfiguration": null
 }

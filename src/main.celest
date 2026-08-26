@@ -1,4 +1,79 @@
 import "std:Test";
+import "std:Object";
+import "std:Bytes";
+
+function Generator(sample, shrink) {
+    this.sampleValue = sample;
+    this.shrinkValue = shrink;
+    return;
+}
+
+function generatorSample(seed, size) {
+    return this.sampleValue(seed, size);
+}
+
+function generatorShrink(value) {
+    return this.shrinkValue(value);
+}
+
+function initializePrototype() {
+    byte[8] prototype = new Object();
+    prototype.sample = (Function)generatorSample;
+    prototype.shrink = (Function)generatorShrink;
+    Generator.prototype = (Object)prototype;
+    return 1;
+}
+
+byte[1] prototypeInitialized = initializePrototype();
+
+export function generator(sample, shrink) {
+    return new Generator(sample, shrink);
+}
+
+export function integer(minimum, maximum) {
+    byte[8] state = new Object();
+    state.minimum = minimum;
+    state.maximum = maximum;
+    byte[8] sample = function(seed, size) {
+        return Test.random_range(seed, state.minimum, state.maximum);
+    };
+    byte[8] shrink = function(value) {
+        if (value <= state.minimum) return state.minimum;
+        return state.minimum + (value - state.minimum) / 2;
+    };
+    return new Generator((Function)sample, (Function)shrink);
+}
+
+export function ascii(minimumLength, maximumLength) {
+    byte[8] lengths = integer(minimumLength, maximumLength);
+    byte[8] sample = function(seed, size) {
+        byte[8] length = lengths.sample(seed, size);
+        byte[8] value = Test.random_ascii(seed, length);
+        return Bytes.dynamic_bytes((Object)value);
+    };
+    byte[8] shrink = function(value) { return byte(00); };
+    return new Generator((Function)sample, (Function)shrink);
+}
+
+export function object(factory, shrink) {
+    return new Generator(factory, shrink);
+}
+
+export function pair(left, right) {
+    byte[8] sample = function(seed, size) {
+        byte[8] value = new Object();
+        value.left = left.sample(seed, size);
+        value.right = right.sample(seed * 1664525 + 1013904223, size);
+        return (Object)value;
+    };
+    byte[8] shrink = function(value) {
+        byte[8] smaller = new Object();
+        smaller.left = left.shrink(value.left);
+        smaller.right = right.shrink(value.right);
+        return (Object)smaller;
+    };
+    return new Generator((Function)sample, (Function)shrink);
+}
 
 export function next(seed) {
     return seed * 1664525 + 1013904223;
@@ -6,6 +81,45 @@ export function next(seed) {
 
 export function replaySeed(fallback) {
     return Test.seed(fallback);
+}
+
+export function verify(seed, cases, source, predicate) {
+    byte[8] replay = replaySeed(seed);
+    byte[8] state = replay;
+    byte[8] result = new Object();
+    result.ok = 1;
+    result.seed = replay;
+    result.index = 0;
+    result.value = 0;
+    result.minimal = 0;
+    byte[8] index = 0;
+    while (index < cases) {
+        state = next(state);
+        byte[8] value = source.sample(state, index);
+        if (predicate(value, index) == 0) {
+            result.ok = 0;
+            result.index = index;
+            result.value = value;
+            result.minimal = value;
+            byte[8] shrinking = 1;
+            while (shrinking != 0) {
+                byte[8] candidate = source.shrink(result.minimal);
+                if (candidate == result.minimal || predicate(candidate, index) != 0)
+                    shrinking = 0;
+                else result.minimal = candidate;
+            }
+            return (Object)result;
+        }
+        index = index + 1;
+    }
+    return (Object)result;
+}
+
+export function forAll(seed, cases, source, predicate) {
+    byte[8] result = verify(seed, cases, source, predicate);
+    if (result.ok == 0)
+        throw "property failed; inspect seed, index, value, and minimal on verify() result";
+    return result;
 }
 
 export function check(seed, cases, predicate) {
