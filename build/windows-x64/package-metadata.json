@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "package": {
-    "identity": "property@0.1.0",
+    "identity": "property@1.0.0",
     "name": "property",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "target": "x86_64-pc-windows-msvc",
   "modules": [
     {
-      "identity": "property@0.1.0/src/main.celest",
+      "identity": "property@1.0.0/src/main.celest",
       "path": "src/main.celest",
       "exports": [
         {
@@ -76,13 +76,14 @@
   ],
   "tests": [
     {
-      "identity": "d0e74af1d0eceea53c4c75d347d46a465f9a07f5a602e224710bcf1e42c77758",
+      "identity": "562aa7b61228cd0b44bc6d3cb6d41e28e04c6f70b0ef403494306fc7bd23b7cc",
       "name": "seed replay is deterministic",
-      "moduleIdentity": "property@0.1.0/src/main.celest",
-      "sourceIdentity": "property@0.1.0/src/main.celest",
+      "moduleIdentity": "property@1.0.0/src/main.celest",
+      "sourceIdentity": "property@1.0.0/src/main.celest",
       "range": {"start": {"line": 140, "column": 6}, "end": {"line": 140, "column": 36}}
     }
   ],
+  "contracts": [  ],
   "nativeModules": ["Bytes", "Object", "Test"],
   "linkDirectives": []
 }

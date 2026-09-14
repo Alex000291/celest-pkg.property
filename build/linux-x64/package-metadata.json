@@ -1,46 +1,89 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "package": {
-    "identity": "property@0.1.0",
+    "identity": "property@1.0.0",
     "name": "property",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "target": "x86_64-pc-linux-gnu",
   "modules": [
     {
-      "identity": "property@0.1.0/src/main.celest",
+      "identity": "property@1.0.0/src/main.celest",
       "path": "src/main.celest",
       "exports": [
         {
           "kind": "function",
+          "name": "ascii",
+          "source": {"line": 47, "column": 8},
+          "parameters": ["minimumLength", "maximumLength"]
+        },
+        {
+          "kind": "function",
           "name": "check",
-          "source": {"line": 11, "column": 8},
+          "source": {"line": 125, "column": 8},
           "parameters": ["seed", "cases", "predicate"]
         },
         {
           "kind": "function",
+          "name": "forAll",
+          "source": {"line": 118, "column": 8},
+          "parameters": ["seed", "cases", "source", "predicate"]
+        },
+        {
+          "kind": "function",
+          "name": "generator",
+          "source": {"line": 29, "column": 8},
+          "parameters": ["sample", "shrink"]
+        },
+        {
+          "kind": "function",
+          "name": "integer",
+          "source": {"line": 33, "column": 8},
+          "parameters": ["minimum", "maximum"]
+        },
+        {
+          "kind": "function",
           "name": "next",
-          "source": {"line": 3, "column": 8},
+          "source": {"line": 78, "column": 8},
           "parameters": ["seed"]
         },
         {
           "kind": "function",
+          "name": "object",
+          "source": {"line": 58, "column": 8},
+          "parameters": ["factory", "shrink"]
+        },
+        {
+          "kind": "function",
+          "name": "pair",
+          "source": {"line": 62, "column": 8},
+          "parameters": ["left", "right"]
+        },
+        {
+          "kind": "function",
           "name": "replaySeed",
-          "source": {"line": 7, "column": 8},
+          "source": {"line": 82, "column": 8},
           "parameters": ["fallback"]
+        },
+        {
+          "kind": "function",
+          "name": "verify",
+          "source": {"line": 86, "column": 8},
+          "parameters": ["seed", "cases", "source", "predicate"]
         }
       ]
     }
   ],
   "tests": [
     {
-      "identity": "d0e74af1d0eceea53c4c75d347d46a465f9a07f5a602e224710bcf1e42c77758",
+      "identity": "562aa7b61228cd0b44bc6d3cb6d41e28e04c6f70b0ef403494306fc7bd23b7cc",
       "name": "seed replay is deterministic",
-      "moduleIdentity": "property@0.1.0/src/main.celest",
-      "sourceIdentity": "property@0.1.0/src/main.celest",
-      "range": {"start": {"line": 26, "column": 6}, "end": {"line": 26, "column": 36}}
+      "moduleIdentity": "property@1.0.0/src/main.celest",
+      "sourceIdentity": "property@1.0.0/src/main.celest",
+      "range": {"start": {"line": 140, "column": 6}, "end": {"line": 140, "column": 36}}
     }
   ],
-  "nativeModules": ["Test"],
+  "contracts": [  ],
+  "nativeModules": ["Bytes", "Object", "Test"],
   "linkDirectives": []
 }

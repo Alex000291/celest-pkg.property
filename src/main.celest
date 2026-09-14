@@ -18,9 +18,9 @@ function generatorShrink(value) {
 
 function initializePrototype() {
     byte[8] prototype = new Object();
-    prototype.sample = (Function)generatorSample;
-    prototype.shrink = (Function)generatorShrink;
-    Generator.prototype = (Object)prototype;
+    prototype.sample = generatorSample;
+    prototype.shrink = generatorShrink;
+    Generator.prototype = prototype;
     return 1;
 }
 
@@ -41,7 +41,7 @@ export function integer(minimum, maximum) {
         if (value <= state.minimum) return state.minimum;
         return state.minimum + (value - state.minimum) / 2;
     };
-    return new Generator((Function)sample, (Function)shrink);
+    return new Generator(sample, shrink);
 }
 
 export function ascii(minimumLength, maximumLength) {
@@ -49,10 +49,10 @@ export function ascii(minimumLength, maximumLength) {
     byte[8] sample = function(seed, size) {
         byte[8] length = lengths.sample(seed, size);
         byte[8] value = Test.random_ascii(seed, length);
-        return Bytes.dynamic_bytes((Object)value);
+        return Bytes.dynamic_bytes(value);
     };
     byte[8] shrink = function(value) { return byte(00); };
-    return new Generator((Function)sample, (Function)shrink);
+    return new Generator(sample, shrink);
 }
 
 export function object(factory, shrink) {
@@ -64,15 +64,15 @@ export function pair(left, right) {
         byte[8] value = new Object();
         value.left = left.sample(seed, size);
         value.right = right.sample(seed * 1664525 + 1013904223, size);
-        return (Object)value;
+        return value;
     };
     byte[8] shrink = function(value) {
         byte[8] smaller = new Object();
         smaller.left = left.shrink(value.left);
         smaller.right = right.shrink(value.right);
-        return (Object)smaller;
+        return smaller;
     };
-    return new Generator((Function)sample, (Function)shrink);
+    return new Generator(sample, shrink);
 }
 
 export function next(seed) {
@@ -108,11 +108,11 @@ export function verify(seed, cases, source, predicate) {
                     shrinking = 0;
                 else result.minimal = candidate;
             }
-            return (Object)result;
+            return result;
         }
         index = index + 1;
     }
-    return (Object)result;
+    return result;
 }
 
 export function forAll(seed, cases, source, predicate) {

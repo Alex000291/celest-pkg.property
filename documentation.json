@@ -3,7 +3,7 @@
   "name": "property",
   "title": { "en": "Property", "zh": "Property 属性测试" },
   "summary": { "en": "Repeatable property checks driven by cpm test seeds.", "zh": "由 cpm test 种子驱动、可重复执行的属性测试。" },
-  "compatibility": { "en": "Celest 0.1 and cpm test --seed", "zh": "Celest 0.1 与 cpm test --seed" },
+  "compatibility": { "en": "Celest 1.0 and cpm test --seed", "zh": "Celest 1.0 与 cpm test --seed" },
   "sections": [
     { "id": "checking", "title": { "en": "Property checks", "zh": "属性检查" }, "description": { "en": "check generates deterministic values and throws at the first predicate failure.", "zh": "check 生成确定性值，并在第一个谓词失败处抛出异常。" }, "module": "property", "source": "src/main.celest", "example": "src/main.celest" }
   ]
